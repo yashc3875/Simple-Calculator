@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-R8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Calculator</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Font 'Inter' -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Apply the Inter font by default */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        /* Custom font for the calculator display */
+        .font-mono-display {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        /* Custom class for the active tab */
+        .tab-active {
+            background-color: white;
+            color: #2563eb; /* Tailwind blue-600 */
+            border-bottom: 2px solid #2563eb;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex items-center justify-center min-h-screen p-4">
+
+    <div class="max-w-md w-full bg-white rounded-2xl shadow-xl overflow-hidden">
+        
+        <!-- Tab Navigation -->
+        <nav class="flex bg-gray-50 border-b border-gray-200">
+            <button data-tab="calculator" class="tab-button flex-1 py-4 px-2 text-center text-sm font-medium text-gray-500 hover:bg-gray-100 transition-colors tab-active">
+                Calculator
+            </button>
+            <button data-tab="simple" class="tab-button flex-1 py-4 px-2 text-center text-sm font-medium text-gray-500 hover:bg-gray-100 transition-colors">
+                Simple Interest
+            </button>
+            <button data-tab="compound" class="tab-button flex-1 py-4 px-2 text-center text-sm font-medium text-gray-500 hover:bg-gray-100 transition-colors">
+                Compound Interest
+            </button>
+        </nav>
+
+        <!-- Tab Panels -->
+        <div class="p-6 sm:p-8">
+            
+            <!-- Standard Calculator Panel -->
+            <div id="calculator" class="tab-panel">
+                <!-- Display -->
+                <input type="text" id="calcDisplay" class="w-full bg-gray-100 text-right p-4 rounded-lg text-4xl font-mono-display mb-4 border border-gray-200" readonly placeholder="0">
+                
+                <!-- Buttons Grid -->
+                <div class="grid grid-cols-4 gap-3">
+                    <button data-value="C" class="calc-btn bg-red-100 text-red-600 hover:bg-red-200 text-xl p-4 rounded-lg transition col-span-2 font-medium">C</button>
+                    <button data-value="/" class="calc-btn calc-op bg-blue-100 text-blue-600 hover:bg-blue-200 text-xl p-4 rounded-lg transition font-medium">&divide;</button>
+                    <button data-value="*" class="calc-btn calc-op bg-blue-100 text-blue-600 hover:bg-blue-200 text-xl p-4 rounded-lg transition font-medium">&times;</button>
+
+                    <button data-value="7" class="calc-btn calc-num bg-gray-100 hover:bg-gray-200 text-xl p-4 rounded-lg transition font-medium">7</button>
+                    <button data-value="8" class="calc-btn calc-num bg-gray-100 hover:bg-gray-200 text-xl p-4 rounded-lg transition font-medium">8</button>
+                    <button data-value="9" class="calc-btn calc-num bg-gray-100 hover:bg-gray-200 text-xl p-4 rounded-lg transition font-medium">9</button>
+                    <button data-value="-" class="calc-btn calc-op bg-blue-100 text-blue-600 hover:bg-blue-200 text-xl p-4 rounded-lg transition font-medium">-</button>
+
+                    <button data-value="4" class="calc-btn calc-num bg-gray-100 hover:bg-gray-200 text-xl p-4 rounded-lg transition font-medium">4</button>
+                    <button data-value="5" class="calc-btn calc-num bg-gray-100 hover:bg-gray-200 text-xl p-4 rounded-lg transition font-medium">5</button>
+                    <button data-value="6" class="calc-btn calc-num bg-gray-100 hover:bg-gray-200 text-xl p-4 rounded-lg transition font-medium">6</button>
+                    <button data-value="+" class="calc-btn calc-op bg-blue-100 text-blue-600 hover:bg-blue-200 text-xl p-4 rounded-lg transition font-medium">+</button>
+
+                    <button data-value="1" class="calc-btn calc-num bg-gray-100 hover:bg-gray-200 text-xl p-4 rounded-lg transition font-medium">1</button>
+                    <button data-value="2" class="calc-btn calc-num bg-gray-100 hover:bg-gray-200 text-xl p-4 rounded-lg transition font-medium">2</button>
+                    <button data-value="3" class="calc-btn calc-num bg-gray-100 hover:bg-gray-200 text-xl p-4 rounded-lg transition font-medium">3</button>
+                    <button data-value="=" class="calc-btn bg-green-500 text-white hover:bg-green-600 text-xl p-4 rounded-lg transition col-span-1 row-span-2 font-medium">=</button>
+
+                    <button data-value="0" class="calc-btn calc-num bg-gray-100 hover:bg-gray-200 text-xl p-4 rounded-lg transition col-span-2 font-medium">0</button>
+                    <button data-value="." class="calc-btn calc-num bg-gray-100 hover:bg-gray-200 text-xl p-4 rounded-lg transition font-medium">.</button>
+                </div>
+            </div>
+
+            <!-- Simple Interest Panel -->
+            <div id="simple" class="tab-panel hidden">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-6 text-center">Simple Interest</h2>
+                <form id="simpleInterestForm" class="space-y-5">
+                    <div>
+                        <label for="siPrincipal" class="block text-sm font-medium text-gray-700 mb-1">Principal Amount ($)</label>
+                        <input type="number" id="siPrincipal" name="principal" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="e.g., 10000" min="0" step="0.01">
+                    </div>
+                    <div>
+                        <label for="siRate" class="block text-sm font-medium text-gray-700 mb-1">Annual Interest Rate (%)</label>
+                        <input type="number" id="siRate" name="rate" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="e.g., 5.5" min="0" step="0.01">
+                    </div>
+                    <div>
+                        <label for="siTime" class="block text-sm font-medium text-gray-700 mb-1">Time (Years)</label>
+                        <input type="number" id="siTime" name="time" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="e.g., 5" min="0" step="0.1">
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 text-white py-3 px-4 rounded-lg font-semibold hover:bg-blue-700 transition active:scale-[.98]">
+                        Calculate
+                    </button>
+                </form>
+                <div id="siResult" class="mt-6 p-5 bg-blue-50 border border-blue-200 rounded-lg text-center hidden">
+                    <p class="text-base text-gray-600">Total Interest</p>
+                    <p class="text-3xl font-bold text-blue-600 my-1" id="siInterestAmount">$0.00</p>
+                    <p class="text-base text-gray-600 mt-2">Total Amount (Principal + Interest)</p>
+                    <p class="text-xl font-semibold text-gray-800" id="siTotalAmount">$0.00</p>
+                </div>
+            </div>
+
+            <!-- Compound Interest Panel -->
+            <div id="compound" class="tab-panel hidden">
+                <h2 class="text-2xl font-semibold text-gray-800 mb-6 text-center">Compound Interest</h2>
+                <form id="compoundInterestForm" class="space-y-5">
+                    <div>
+                        <label for="ciPrincipal" class="block text-sm font-medium text-gray-700 mb-1">Principal Amount ($)</label>
+                        <input type="number" id="ciPrincipal" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="e.g., 10000" min="0" step="0.01">
+                    </div>
+                    <div>
+                        <label for="ciRate" class="block text-sm font-medium text-gray-700 mb-1">Annual Interest Rate (%)</label>
+                        <input type="number" id="ciRate" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="e.g., 5.5" min="0" step="0.01">
+                    </div>
+                    <div>
+                        <label for="ciTime" class="block text-sm font-medium text-gray-700 mb-1">Time (Years)</label>
+                        <input type="number" id="ciTime" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition" placeholder="e.g., 5" min="0" step="0.1">
+                    </div>
+                    <div>
+                        <label for="ciFrequency" class="block text-sm font-medium text-gray-700 mb-1">Compounding Frequency</label>
+                        <select id="ciFrequency" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition bg-white appearance-none">
+                            <option value="1">Annually (1)</option>
+                            <option value="2">Semi-annually (2)</option>
+                            <option value="4">Quarterly (4)</option>
+                            <option value="12" selected>Monthly (12)</option>
+                            <option value="365">Daily (365)</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="w-full bg-blue-600 text-white py-3 px-4 rounded-lg font-semibold hover:bg-blue-700 transition active:scale-[.98]">
+                        Calculate
+                    </button>
+                </form>
+                <div id="ciResult" class="mt-6 p-5 bg-blue-50 border border-blue-200 rounded-lg text-center hidden">
+                    <p class="text-base text-gray-600">Total Interest</p>
+                    <p class="text-3xl font-bold text-blue-600 my-1" id="ciInterestAmount">$0.00</p>
+                    <p class="text-base text-gray-600 mt-2">Total Amount (Principal + Interest)</p>
+                    <p class="text-xl font-semibold text-gray-800" id="ciTotalAmount">$0.00</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+
+            // --- Tab Switching Logic ---
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabPanels = document.querySelectorAll('.tab-panel');
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetTab = button.dataset.tab;
+
+                    // Update button styles
+                    tabButtons.forEach(btn => {
+                        btn.classList.remove('tab-active');
+                    });
+                    button.classList.add('tab-active');
+
+                    // Show/hide panels
+                    tabPanels.forEach(panel => {
+                        if (panel.id === targetTab) {
+                            panel.classList.remove('hidden');
+                        } else {
+                            panel.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            // --- Standard Calculator Logic ---
+            const calcDisplay = document.getElementById('calcDisplay');
+            const calcButtons = document.querySelectorAll('.calc-btn');
+            let currentExpression = '';
+
+            calcButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const value = button.dataset.value;
+
+                    if (value === 'C') {
+                        currentExpression = '';
+                        calcDisplay.value = '';
+                    } else if (value === '=') {
+                        try {
+                            // Sanitize the expression to only allow math characters
+                            const sanitizedExpression = currentExpression.replace(/[^-+\\*/.()0-9]/g, '');
+                            if (sanitizedExpression !== currentExpression) {
+                                throw new Error('Invalid characters');
+                            }
+                            const result = eval(sanitizedExpression);
+                            // Check for Infinity or NaN
+                            if (!isFinite(result)) {
+                                throw new Error('Cannot divide by zero');
+                            }
+                            currentExpression = String(result);
+                            calcDisplay.value = result;
+                        } catch (error) {
+                            currentExpression = '';
+                            calcDisplay.value = 'Error';
+                        }
+                    } else {
+                        currentExpression += value;
+                        calcDisplay.value = currentExpression;
+                    }
+                });
+            });
+
+            // --- Simple Interest Logic ---
+            const siForm = document.getElementById('simpleInterestForm');
+            const siResultDiv = document.getElementById('siResult');
+            const siInterestAmount = document.getElementById('siInterestAmount');
+            const siTotalAmount = document.getElementById('siTotalAmount');
+
+            siForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const p = parseFloat(document.getElementById('siPrincipal').value);
+                const r = parseFloat(document.getElementById('siRate').value) / 100; // Convert % to decimal
+                const t = parseFloat(document.getElementById('siTime').value);
+
+                if (isNaN(p) || isNaN(r) || isNaN(t) || p < 0 || r < 0 || t < 0) {
+                    // You could show a more formal error, but for now we just won't calculate
+                    siResultDiv.classList.add('hidden');
+                    return;
+                }
+
+                const interest = p * r * t;
+                const totalAmount = p + interest;
+
+                siInterestAmount.textContent = `$${interest.toFixed(2)}`;
+                siTotalAmount.textContent = `$${totalAmount.toFixed(2)}`;
+                siResultDiv.classList.remove('hidden');
+            });
+
+            // --- Compound Interest Logic ---
+            const ciForm = document.getElementById('compoundInterestForm');
+            const ciResultDiv = document.getElementById('ciResult');
+            const ciInterestAmount = document.getElementById('ciInterestAmount');
+            const ciTotalAmount = document.getElementById('ciTotalAmount');
+
+            ciForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const p = parseFloat(document.getElementById('ciPrincipal').value);
+                const r = parseFloat(document.getElementById('ciRate').value) / 100; // Convert % to decimal
+                const t = parseFloat(document.getElementById('ciTime').value);
+                const n = parseFloat(document.getElementById('ciFrequency').value);
+
+                if (isNaN(p) || isNaN(r) || isNaN(t) || isNaN(n) || p < 0 || r < 0 || t < 0 || n < 0) {
+                    ciResultDiv.classList.add('hidden');
+                    return;
+                }
+
+                const totalAmount = p * Math.pow(1 + (r / n), n * t);
+                const interest = totalAmount - p;
+
+                ciInterestAmount.textContent = `$${interest.toFixed(2)}`;
+                ciTotalAmount.textContent = `$${totalAmount.toFixed(2)}`;
+                ciResultDiv.classList.remove('hidden');
+            });
+
+        });
+    </script>
+
+</body>
+</html>
